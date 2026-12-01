@@ -217,7 +217,9 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;padding:4px 16px 20p
     return decrypt(frag).then(function (P) { var id = String(frag).split('.')[0], keys = st(KS, {}); put(LS, { p: frag, at: Date.now() });
       if (keys[id] && !keys[id].n && P.dr) { keys[id].n = P.dr; put(KS, keys); } render(P, frag, old); keepWarn(id); }, function (e) {
       if (e && e.code === 'nokey') askCode(frag);
-      else if (e && e.code === 'bozuk') box('<h2>Bağlantı eksik geldi</h2>Plan bağlantısı bu telefona tam ulaşmamış ya da bozulmuş. Telefonun eşleştirmesinde sorun yok; QR kodunu yeniden okutmanız gerekmez.<p style="margin:12px 0 0">Kurumdan planı <b>yeniden göndermelerini</b> isteyin ve WhatsApp\'ta gelen <b>yeni bağlantıya doğrudan dokunun</b>. Bağlantıyı elle kopyalayıp yapıştırmayın.</p>' + diag(frag));
+      else if (e && e.code === 'bozuk') box('<h2>Bağlantı yarım açıldı</h2>WhatsApp uzun mesajları kısaltıp sonuna <b>Devamını oku</b> ekler; bağlantı da bu yüzden yarım kalmış olabilir. Telefonun eşleştirmesinde sorun yok; QR kodunu yeniden okutmanız gerekmez.'
+        + '<p style="margin:12px 0 0"><b>1.</b> WhatsApp\'a dönün ve plan mesajının altındaki <b>Devamını oku</b>\'ya dokunun.<br><b>2.</b> Mesaj tamamen açılınca bağlantıya yeniden dokunun.</p>'
+        + '<p style="margin:12px 0 0">Yine açılmazsa kurumdan planı <b>yeniden göndermelerini</b> isteyin. Bağlantıyı elle kopyalayıp yapıştırmayın.</p>' + diag(frag));
       else box('<h2>Plan açılamadı</h2>Bu telefonun tarayıcısı planı açamadı. Telefonda <b>Chrome</b>\'u (iPhone\'da iOS\'u) güncelleyip WhatsApp\'tan gelen bağlantıya yeniden dokunun.' + diag(frag));
     });
   }
